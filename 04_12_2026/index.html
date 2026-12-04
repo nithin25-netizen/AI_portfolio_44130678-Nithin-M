@@ -1,1 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESUME IQ – Your Smart Placement Readiness Analyzer</title>
+    
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F294A',
+                        navyHover: '#1E3A8A',
+                        navyLight: '#EFF6FF',
+                        electric: '#1E3A8A',
+                        cyanAccent: '#2563EB',
+                        bgLight: '#FFFFFF',
+                        inkBlack: '#0A0A0A',
+                        success: '#16A34A',
+                        warning: '#D97706',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
+    <!-- Lucide Icons (UMD Vanilla Bundle) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- PDF.js for client-side PDF extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+
+    <!-- Mammoth.js for client-side DOCX extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <!-- html2pdf.js for exporting the report as PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Hero Scanning Laser Effect */
+        @keyframes scanLaser {
+            0%, 100% { top: 8%; opacity: 0.2; }
+            15% { opacity: 1; }
+            50% { top: 88%; opacity: 1; }
+            85% { opacity: 1; }
+        }
+        .animate-scan-laser {
+            animation: scanLaser 3.2s ease-in-out infinite;
+        }
+
+        /* Active Analysis Scanner Effect */
+        @keyframes activeScan {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(180px); }
+        }
+        .animate-active-scan {
+            animation: activeScan 2s ease-in-out infinite;
+        }
+
+        /* Circular Score Ring Transition */
+        .score-ring-circle {
+            transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.5s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Subtle Card Lift */
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(15, 41, 74, 0.12);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F294A;
+        }
+    </style>
+</head>
+<body class="bg-white text-inkBlack antialiased selection:bg-navy selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center text-white shadow-sm group-hover:bg-navyHover transition-colors">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-lg tracking-tight text-black leading-none">RESUME <span class="text-navy">IQ</span></span>
+                    <span class="text-[10px] font-semibold text-neutral-600 tracking-wider uppercase mt-0.5">Placement Readiness</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-800">
+                <a href="#features" class="hover:text-navy transition-colors">How It Works</a>
+                <a href="#upload-section" class="hover:text-navy transition-colors">Upload Resume</a>
+                <button type="button" onclick="openInfoModal('rubric')" class="hover:text-navy transition-colors">Scoring Rubric</button>
+                <button type="button" onclick="openInfoModal('privacy')" class="hover:text-navy transition-colors">Privacy First</button>
+            </nav>
+
+            <!-- Header Action -->
+            <div class="flex items-center gap-3">
+                <a href="#upload-section" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy hover:bg-navyHover text-white text-sm font-medium transition-all shadow-sm">
+                    <span>Analyze Resume</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="bg-white">
+        <!-- SECTION 1: HERO / LANDING SECTION -->
+        <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden bg-white">
+            <!-- Subtle Background Grid -->
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Copy & CTA -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navyLight border border-navy/20 text-navy text-xs font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-navy animate-pulse"></span>
+                            <span>Smart Resume Analysis &nbsp;|&nbsp; Instant Feedback &nbsp;|&nbsp; Placement Readiness Score</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-black tracking-tight leading-[1.15]">
+                            Is Your Resume <br class="hidden sm:inline">
+                            <span class="text-navy">Placement Ready?</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-neutral-800 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Your Resume. Your Score. Your Next Opportunity. Upload your engineering resume and receive an intelligent evaluation of its structure, technical skills, projects, internships, and academics—complete with actionable tips to get shortlisted.
+                        </p>
+
+                        <!-- Primary CTA Group -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#upload-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-navy hover:bg-navyHover text-white font-semibold text-base shadow-lg shadow-navy/20 transition-all hover:-translate-y-0.5">
+                                <i data-lucide="scan-search" class="w-5 h-5"></i>
+                                <span>Analyze My Resume</span>
+                            </a>
+                            <button type="button" onclick="loadSampleResume()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-black border border-slate-300 font-semibold text-sm transition-all shadow-xs">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-navy"></i>
+                                <span>Try With Sample Engineering Resume</span>
+                            </button>
+                        </div>
+
+                        <!-- 3 Feature Highlights -->
+                        <div id="features" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200 text-left">
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
+                                <div class="p-2 rounded-lg bg-navyLight text-navy shrink-0">
+                                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-black">AI-Powered Resume Evaluation</h3>
+                                    <p class="text-[11px] text-neutral-600 mt-0.5">Real-time parsing & domain skill detection</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
+                                <div class="p-2 rounded-lg bg-navyLight text-navy shrink-0">
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-black">Detailed Section-Wise Scoring</h3>
+                                    <p class="text-[11px] text-neutral-600 mt-0.5">100-point rubric across 5 core pillars</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
+                                <div class="p-2 rounded-lg bg-navyLight text-navy shrink-0">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-black">Personalized Improvement Tips</h3>
+                                    <p class="text-[11px] text-neutral-600 mt-0.5">Actionable checklist for campus drives</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Resume AI Scanner Illustration -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Decorative Back Card -->
+                            <div class="absolute -inset-2 rounded-3xl bg-navy/10 rotate-2"></div>
+                            
+                            <!-- Main Resume Mockup Card -->
+                            <div class="relative bg-white rounded-2xl border border-slate-300 shadow-xl p-6 overflow-hidden">
+                                <!-- Animated Scanning Laser -->
+                                <div class="animate-scan-laser absolute left-0 right-0 h-0.5 bg-navy shadow-[0_0_15px_3px_rgba(15,41,74,0.65)] z-20 pointer-events-none"></div>
+
+                                <!-- Mockup Header -->
+                                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center font-display font-bold text-sm">
+                                            AS
+                                        </div>
+                                        <div>
+                                            <div class="h-3.5 w-32 bg-black rounded-full"></div>
+                                            <div class="h-2.5 w-24 bg-slate-300 rounded-full mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-navyLight text-navy text-xs font-bold border border-navy/20">
+                                        Score: 86/100
+                                    </span>
+                                </div>
+
+                                <!-- Mockup Body Sections -->
+                                <div class="space-y-4 mt-5">
+                                    <!-- Summary Block -->
+                                    <div class="p-3 rounded-xl bg-white border border-slate-200">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[11px] font-bold text-black uppercase tracking-wider">Professional Summary</span>
+                                            <span class="text-[11px] font-bold text-navy">9/10</span>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <div class="h-2 w-full bg-slate-200 rounded-full"></div>
+                                            <div class="h-2 w-4/5 bg-slate-200 rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Skills Tags -->
+                                    <div class="p-3 rounded-xl bg-white border border-slate-200">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[11px] font-bold text-black uppercase tracking-wider">Technical Skills</span>
+                                            <span class="text-[11px] font-bold text-navy">22/25</span>
+                                        </div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="px-2 py-0.5 rounded-md bg-navyLight text-navy text-[10px] font-semibold">Python</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-navyLight text-navy text-[10px] font-semibold">Embedded C</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-navyLight text-navy text-[10px] font-semibold">Verilog</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-black text-[10px] font-semibold">React & SQL</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Projects Block -->
+                                    <div class="p-3 rounded-xl bg-white border border-slate-200">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[11px] font-bold text-black uppercase tracking-wider">Projects & Impact</span>
+                                            <span class="text-[11px] font-bold text-navy">21/25</span>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <div class="h-2 w-11/12 bg-slate-200 rounded-full"></div>
+                                            <div class="h-2 w-3/4 bg-slate-200 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Floating AI Diagnostic Pill -->
+                                <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                                    <span class="flex items-center gap-1.5 text-neutral-700 font-medium">
+                                        <i data-lucide="shield-check" class="w-4 h-4 text-navy"></i>
+                                        ATS & Campus Drive Ready
+                                    </span>
+                                    <span class="font-bold text-black">5/5 Sections Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: RESUME UPLOAD SECTION -->
+        <section id="upload-section" class="py-14 bg-white border-y border-slate-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-navy">Step 1 • Document Upload</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-black mt-1">Let's Analyze Your Resume</h2>
+                    <p class="text-sm sm:text-base text-neutral-700 mt-2">
+                        Upload your resume and let Resume IQ evaluate how prepared you are for your next placement opportunity.
+                    </p>
+                </div>
+
+                <!-- Privacy & Transparency Banner -->
+                <div class="mb-6 p-3.5 rounded-xl bg-white border border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-800">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="lock" class="w-4 h-4 text-navy shrink-0"></i>
+                        <span><strong class="text-black">100% Client-Side Privacy:</strong> Your resume is parsed locally in your browser. Files are never permanently stored on external servers.</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md bg-navyLight border border-navy/20 font-semibold text-navy shrink-0">PDF & DOCX (Max 5 MB)</span>
+                </div>
+
+                <!-- Error Alert Box (Hidden by default) -->
+                <div id="upload-error-box" class="hidden mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-3">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-red-900" id="upload-error-title">Invalid File</h4>
+                        <p class="text-xs mt-0.5 text-red-700" id="upload-error-msg">Please upload a valid PDF or DOCX document.</p>
+                    </div>
+                    <button type="button" onclick="hideUploadError()" class="text-red-500 hover:text-red-800 p-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Drag-and-Drop Upload Container -->
+                <div id="drop-zone" class="relative rounded-2xl border-2 border-dashed border-slate-300 hover:border-navy bg-white hover:bg-navyLight/40 transition-all p-8 sm:p-12 text-center cursor-pointer group">
+                    <input type="file" id="resume-file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
+                    
+                    <!-- Default Empty State -->
+                    <div id="drop-zone-empty" class="space-y-4">
+                        <div class="w-16 h-16 rounded-2xl bg-white border border-slate-300 shadow-sm flex items-center justify-center mx-auto group-hover:scale-105 group-hover:border-navy transition-all">
+                            <i data-lucide="upload-cloud" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <div>
+                            <p class="text-base sm:text-lg font-semibold text-black">
+                                Drag & drop your resume here, or <span class="text-navy underline decoration-navy/40 underline-offset-4">Browse Files</span>
+                            </p>
+                            <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+                                Supports text-based <strong class="text-black">.PDF</strong> and <strong class="text-black">.DOCX</strong> files up to 5 MB
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" onclick="event.stopPropagation(); document.getElementById('resume-file-input').click();" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-black border border-slate-300 font-semibold text-sm shadow-xs transition-all">
+                                <i data-lucide="folder-open" class="w-4 h-4 text-navy"></i>
+                                <span>Browse Files</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Selected Preview State -->
+                    <div id="drop-zone-selected" class="hidden space-y-5">
+                        <div class="max-w-md mx-auto p-4 rounded-xl bg-white border border-slate-300 shadow-sm flex items-center justify-between gap-4 text-left">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div id="selected-file-icon" class="w-11 h-11 rounded-xl bg-navyLight text-navy flex items-center justify-center shrink-0">
+                                    <i data-lucide="file-text" class="w-6 h-6"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p id="selected-file-name" class="text-sm font-bold text-black truncate">Resume_2026.pdf</p>
+                                    <p id="selected-file-meta" class="text-xs text-neutral-600 mt-0.5">245 KB • Ready for extraction</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="event.stopPropagation(); document.getElementById('resume-file-input').click();" title="Replace File" class="p-2 rounded-lg text-neutral-600 hover:text-navy hover:bg-navyLight transition-colors">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); removeSelectedFile();" title="Remove File" class="p-2 rounded-lg text-neutral-600 hover:text-red-600 hover:bg-red-50 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Start Analysis Primary CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" id="start-analysis-btn" onclick="event.stopPropagation(); startResumeAnalysis();" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-navy hover:bg-navyHover text-white font-semibold text-base shadow-lg shadow-navy/25 transition-all hover:-translate-y-0.5">
+                                <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                                <span>Start Analysis</span>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); removeSelectedFile();" class="text-xs font-semibold text-neutral-600 hover:text-black px-3 py-2">
+                                Cancel & Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RESUME ANALYSIS ANIMATION (Shown during evaluation) -->
+        <section id="analysis-loader-section" class="hidden py-16 bg-white border-b border-slate-200">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl border border-slate-300 shadow-lg p-6 sm:p-10">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        
+                        <!-- Animated Document Scanner Visual -->
+                        <div class="relative w-44 h-52 rounded-xl bg-white border-2 border-navy/25 p-4 shrink-0 overflow-hidden shadow-inner">
+                            <div class="animate-active-scan absolute left-0 right-0 h-1 bg-navy shadow-[0_0_12px_2px_rgba(15,41,74,0.75)] z-10"></div>
+                            <div class="space-y-3 opacity-75">
+                                <div class="h-3 w-20 bg-black rounded-full"></div>
+                                <div class="h-2 w-full bg-slate-300 rounded-full"></div>
+                                <div class="h-2 w-5/6 bg-slate-300 rounded-full"></div>
+                                <div class="pt-2 h-2.5 w-16 bg-navy rounded-full"></div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div class="h-4 bg-navyLight rounded"></div>
+                                    <div class="h-4 bg-navyLight rounded"></div>
+                                    <div class="h-4 bg-navyLight rounded"></div>
+                                    <div class="h-4 bg-navyLight rounded"></div>
+                                </div>
+                                <div class="pt-2 h-2.5 w-24 bg-black rounded-full"></div>
+                                <div class="h-2 w-full bg-slate-300 rounded-full"></div>
+                                <div class="h-2 w-4/5 bg-slate-300 rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Progress & Sequential Stages -->
+                        <div class="flex-1 w-full space-y-5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-navy">AI Evaluation Engine</span>
+                                    <h3 class="text-xl font-bold text-black">Analyzing Resume Content...</h3>
+                                </div>
+                                <span id="analysis-percent" class="text-2xl font-display font-extrabold text-navy">0%</span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+                                <div id="analysis-progress-bar" class="h-full bg-navy transition-all duration-300 rounded-full" style="width: 0%"></div>
+                            </div>
+
+                            <!-- 7 Sequential Stages List -->
+                            <ul id="analysis-stages-list" class="space-y-2.5 text-xs sm:text-sm">
+                                <li data-stage="0" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">1</span>
+                                    <span>Reading Resume Content</span>
+                                </li>
+                                <li data-stage="1" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">2</span>
+                                    <span>Identifying Resume Sections</span>
+                                </li>
+                                <li data-stage="2" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">3</span>
+                                    <span>Evaluating Technical Skills</span>
+                                </li>
+                                <li data-stage="3" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">4</span>
+                                    <span>Reviewing Projects and Internships</span>
+                                </li>
+                                <li data-stage="4" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">5</span>
+                                    <span>Checking Educational Qualifications</span>
+                                </li>
+                                <li data-stage="5" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">6</span>
+                                    <span>Calculating Placement Readiness Score</span>
+                                </li>
+                                <li data-stage="6" class="flex items-center gap-2.5 text-neutral-400 transition-colors">
+                                    <span class="stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]">7</span>
+                                    <span>Generating Improvement Recommendations</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS DASHBOARD WRAPPER (Hidden until analysis completes) -->
+        <div id="results-dashboard" class="hidden bg-white">
+            
+            <!-- Top Action Toolbar -->
+            <div class="bg-navy text-white py-3.5 px-4 sm:px-6 lg:px-8 border-b border-navy sticky top-16 z-30 shadow-md">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white text-navy font-bold">Report Ready</span>
+                        <span id="toolbar-filename" class="font-medium text-white truncate max-w-[180px] sm:max-w-xs">Candidate_Resume.pdf</span>
+                        <span id="toolbar-wordcount" class="hidden md:inline text-slate-300 text-xs">• 412 words extracted</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="downloadPDFReport()" id="download-pdf-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy text-xs sm:text-sm font-bold transition-all shadow-xs">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download Analysis Report (PDF)</span>
+                        </button>
+                        <button type="button" onclick="resetAndAnalyzeAnother()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-transparent hover:bg-white/10 text-white border border-white/30 text-xs sm:text-sm font-medium transition-all">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Analyze Another Resume</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Printable Report Area -->
+            <div id="printable-report-area" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 bg-white">
+
+                <!-- SECTION 4: INTERACTIVE RESUME SCORE DASHBOARD -->
+                <section aria-labelledby="scorecard-heading">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-navy">Placement Readiness Scorecard</span>
+                            <h2 id="scorecard-heading" class="text-2xl sm:text-3xl font-bold text-black mt-1">Your Resume Performance Report</h2>
+                        </div>
+                        <p class="text-xs text-neutral-600">Evaluated across 5 standardized campus placement benchmarks</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left Scorecard: Circular Gauge & Badge -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-300 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                            <!-- Gamified Rank Badge -->
+                            <div id="rank-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-navyLight border border-navy/20 text-navy text-xs font-bold uppercase tracking-wider mb-5">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span id="rank-badge-text">Placement Explorer</span>
+                            </div>
+
+                            <!-- Animated Circular SVG Score Ring -->
+                            <div class="relative w-48 h-48 flex items-center justify-center">
+                                <svg class="w-full h-full" viewBox="0 0 180 180">
+                                    <!-- Background Track -->
+                                    <circle cx="90" cy="90" r="76" fill="none" stroke="#E2E8F0" stroke-width="14"></circle>
+                                    <!-- Dynamic Progress Circle -->
+                                    <circle id="score-ring-progress" class="score-ring-circle" cx="90" cy="90" r="76" fill="none" stroke="#0F294A" stroke-width="14" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="477.52"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <div class="flex items-baseline">
+                                        <span id="overall-score-number" class="text-5xl font-display font-extrabold text-black">0</span>
+                                        <span class="text-lg font-bold text-neutral-500">/100</span>
+                                    </div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-600 mt-1">Readiness Score</span>
+                                </div>
+                            </div>
+
+                            <!-- Performance Level Title -->
+                            <div class="mt-5 space-y-2">
+                                <h3 id="performance-level-label" class="text-lg sm:text-xl font-bold text-black">Evaluating...</h3>
+                                <p id="personalized-eval-message" class="text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-sm">
+                                    Calculating section-wise metrics and campus shortlisting readiness.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right Scorecard: Section Comparison Bar Chart & Placement Verdict -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-300 shadow-sm p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-base sm:text-lg font-bold text-black flex items-center gap-2">
+                                        <i data-lucide="bar-chart-2" class="w-5 h-5 text-navy"></i>
+                                        <span>Section-Wise Score Comparison</span>
+                                    </h3>
+                                    <span class="text-xs font-medium text-neutral-600">Weighted Distribution (100 Pts)</span>
+                                </div>
+
+                                <!-- Visual Horizontal Comparison Bars -->
+                                <div id="comparison-bars-container" class="space-y-3.5">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Final Placement-Readiness Recommendation Box -->
+                            <div id="placement-verdict-box" class="p-4 rounded-xl bg-navyLight/60 border border-navy/20 space-y-1.5">
+                                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy">
+                                    <i data-lucide="compass" class="w-4 h-4 text-navy"></i>
+                                    <span>Final Campus Placement Verdict</span>
+                                </div>
+                                <p id="placement-verdict-text" class="text-xs sm:text-sm text-black leading-relaxed">
+                                    Upload a resume to generate a placement drive readiness verdict.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5 & 6: SECTION-WISE RESUME EVALUATION -->
+                <section aria-labelledby="section-eval-heading">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-navy">Granular Breakdown</span>
+                            <h2 id="section-eval-heading" class="text-2xl font-bold text-black mt-1">Section-Wise Resume Evaluation</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleAllSectionCards(true)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-black transition-colors">
+                                Expand All
+                            </button>
+                            <button type="button" onclick="toggleAllSectionCards(false)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-black transition-colors">
+                                Collapse All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5 Section Evaluation Cards Container -->
+                    <div id="section-cards-container" class="space-y-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION 7: MISSING INFORMATION DETECTOR -->
+                <section aria-labelledby="missing-info-heading">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-navy">Gap Analysis</span>
+                        <h2 id="missing-info-heading" class="text-2xl font-bold text-black mt-1">What's Missing in Your Resume?</h2>
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Elements detected as absent or incomplete based on standard engineering placement criteria.
+                        </p>
+                    </div>
+
+                    <div id="missing-info-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Critical, Recommended, Optional Columns Populated via JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION 8: PERSONALIZED IMPROVEMENT RECOMMENDATIONS -->
+                <section aria-labelledby="recommendations-heading">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-navy">Action Plan</span>
+                            <h2 id="recommendations-heading" class="text-2xl font-bold text-black mt-1">How to Improve Your Resume</h2>
+                            <p class="text-sm text-neutral-700 mt-1">
+                                Check off each tailored improvement item as you revise your resume before your next drive.
+                            </p>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-black shadow-xs">
+                            Checklist Progress: <span id="checklist-progress-text" class="text-navy font-bold">0 / 0 Completed</span>
+                        </div>
+                    </div>
+
+                    <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Interactive Checklist Cards Populated via JS -->
+                    </div>
+                </section>
+
+                <!-- Extracted Text Inspector (Collapsible transparency tool) -->
+                <section class="pt-4">
+                    <details class="group bg-white rounded-2xl border border-slate-300 shadow-xs">
+                        <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer list-none font-semibold text-sm text-black">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="file-code-2" class="w-4 h-4 text-navy"></i>
+                                <span>View Extracted Resume Text & Detected Keywords (Transparency Log)</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <div class="px-5 pb-5 pt-2 border-t border-slate-200 space-y-3">
+                            <p class="text-xs text-neutral-600">
+                                Below is the exact raw text extracted from your uploaded document that powered the Resume IQ scoring engine:
+                            </p>
+                            <pre id="raw-extracted-text-preview" class="p-4 rounded-xl bg-navy text-white text-xs font-mono whitespace-pre-wrap max-h-64 overflow-y-auto leading-relaxed"></pre>
+                        </div>
+                    </details>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 10: MINIMAL PROFESSIONAL FOOTER -->
+    <footer class="bg-navy text-white border-t border-navy mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-navy">
+                            <i data-lucide="file-check-2" class="w-4 h-4 text-navy"></i>
+                        </div>
+                        <span class="font-display font-bold text-lg text-white tracking-tight">RESUME <span class="text-blue-200">IQ</span></span>
+                    </div>
+                    <p class="text-sm text-slate-200 mt-2 font-medium">
+                        Built for Future Engineers. Designed for Career Success.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-xs sm:text-sm font-medium text-white">
+                    <button type="button" onclick="openInfoModal('about')" class="hover:text-blue-200 transition-colors">About Resume IQ</button>
+                    <button type="button" onclick="openInfoModal('rubric')" class="hover:text-blue-200 transition-colors">How It Works</button>
+                    <button type="button" onclick="openInfoModal('privacy')" class="hover:text-blue-200 transition-colors">Privacy Policy</button>
+                    <button type="button" onclick="openInfoModal('contact')" class="hover:text-blue-200 transition-colors">Contact Us</button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-300">
+                <p class="max-w-3xl leading-relaxed">
+                    <strong class="text-white">Disclaimer:</strong> Resume IQ provides an educational resume evaluation based on the information provided. Its score is an indicative assessment, not a guarantee of placement or shortlisting.
+                </p>
+                <p class="shrink-0 text-slate-300">&copy; 2026 RESUME IQ EdTech Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Info Modal for Footer Links & Rubric Details -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-300 max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 id="modal-title" class="text-lg font-bold text-black">About Resume IQ</h3>
+                <button type="button" onclick="closeInfoModal()" class="p-1.5 rounded-lg text-neutral-500 hover:text-black hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="text-sm text-neutral-800 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto">
+                <!-- Content injected dynamically -->
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded-xl bg-navy hover:bg-navyHover text-white text-xs font-semibold transition-colors">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT (ES6+) -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Initialize Lucide Icons safely
+            function refreshIcons() {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', refreshIcons);
+
+            // Global Application State
+            const appState = {
+                file: null,
+                fileName: '',
+                fileSize: 0,
+                extractedText: '',
+                analysisResult: null,
+                checklistState: {}
+            };
+
+            // DOM References
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('resume-file-input');
+            const emptyState = document.getElementById('drop-zone-empty');
+            const selectedState = document.getElementById('drop-zone-selected');
+            const errorBox = document.getElementById('upload-error-box');
+
+            // ==========================================
+            // 1. FILE UPLOAD, DRAG & DROP, & VALIDATION
+            // ==========================================
+            dropZone.addEventListener('click', function () {
+                if (!appState.file) {
+                    fileInput.click();
+                }
+            });
+
+            dropZone.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                dropZone.classList.add('border-navy', 'bg-navyLight/50');
+            });
+
+            dropZone.addEventListener('dragleave', function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-navy', 'bg-navyLight/50');
+            });
+
+            dropZone.addEventListener('drop', function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-navy', 'bg-navyLight/50');
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    handleFileSelection(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', function (e) {
+                if (e.target.files && e.target.files.length > 0) {
+                    handleFileSelection(e.target.files[0]);
+                }
+            });
+
+            function showUploadError(title, message) {
+                document.getElementById('upload-error-title').textContent = title;
+                document.getElementById('upload-error-msg').textContent = message;
+                errorBox.classList.remove('hidden');
+                refreshIcons();
+            }
+
+            window.hideUploadError = function () {
+                errorBox.classList.add('hidden');
+            };
+
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+                return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+            }
+
+            function handleFileSelection(file) {
+                window.hideUploadError();
+
+                const allowedExtensions = ['pdf', 'docx'];
+                const extension = file.name.split('.').pop().toLowerCase();
+                const maxSize = 5 * 1024 * 1024; // 5 MB
+
+                if (!allowedExtensions.includes(extension)) {
+                    showUploadError(
+                        'Unsupported File Format',
+                        '".' + extension + '" files are not supported. Please upload a PDF (.pdf) or Word Document (.docx).'
+                    );
+                    fileInput.value = '';
+                    return;
+                }
+
+                if (file.size === 0) {
+                    showUploadError('Empty File Detected', 'The selected file is 0 bytes. Please choose a valid non-empty resume.');
+                    fileInput.value = '';
+                    return;
+                }
+
+                if (file.size > maxSize) {
+                    showUploadError(
+                        'File Size Exceeds Limit',
+                        'Your file is ' + formatFileSize(file.size) + '. Please upload a resume smaller than 5 MB.'
+                    );
+                    fileInput.value = '';
+                    return;
+                }
+
+                appState.file = file;
+                appState.fileName = file.name;
+                appState.fileSize = file.size;
+
+                document.getElementById('selected-file-name').textContent = file.name;
+                document.getElementById('selected-file-meta').textContent = formatFileSize(file.size) + ' • ' + extension.toUpperCase() + ' Document Ready';
+
+                emptyState.classList.add('hidden');
+                selectedState.classList.remove('hidden');
+                refreshIcons();
+            }
+
+            window.removeSelectedFile = function () {
+                appState.file = null;
+                appState.fileName = '';
+                appState.fileSize = 0;
+                appState.extractedText = '';
+                fileInput.value = '';
+                window.hideUploadError();
+                selectedState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            };
+
+            // ==========================================
+            // 2. CLIENT-SIDE PDF & DOCX TEXT EXTRACTION
+            // ==========================================
+            async function extractTextFromFile(file) {
+                const extension = file.name.split('.').pop().toLowerCase();
+                const arrayBuffer = await file.arrayBuffer();
+
+                if (extension === 'pdf') {
+                    try {
+                        if (!window.pdfjsLib) throw new Error('PDF_LIB_MISSING');
+                        const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                        let fullText = '';
+                        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                            const page = await pdf.getPage(pageNum);
+                            const textContent = await page.getTextContent();
+                            let lastY = null;
+                            const pageLines = [];
+                            let currentLine = '';
+
+                            for (let i = 0; i < textContent.items.length; i++) {
+                                const item = textContent.items[i];
+                                if (lastY !== null && Math.abs(item.transform[5] - lastY) > 5) {
+                                    pageLines.push(currentLine.trim());
+                                    currentLine = item.str;
+                                } else {
+                                    currentLine += (currentLine ? ' ' : '') + item.str;
+                                }
+                                lastY = item.transform[5];
+                            }
+                            if (currentLine.trim()) pageLines.push(currentLine.trim());
+                            fullText += pageLines.join('\n') + '\n\n';
+                        }
+                        return fullText.trim();
+                    } catch (err) {
+                        throw new Error('CORRUPTED_PDF');
+                    }
+                } else if (extension === 'docx') {
+                    try {
+                        if (!window.mammoth) throw new Error('DOCX_LIB_MISSING');
+                        const result = await window.mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                        return result.value.trim();
+                    } catch (err) {
+                        throw new Error('CORRUPTED_DOCX');
+                    }
+                }
+                throw new Error('UNSUPPORTED');
+            }
+
+            // ==========================================
+            // 3. SAMPLE RESUME LOADER
+            // ==========================================
+            window.loadSampleResume = function () {
+                window.hideUploadError();
+                const sampleText = [
+                    'ARJUN SHARMA',
+                    'B.Tech Electronics and Communication Engineering (ECE)',
+                    'Email: arjun.sharma.ece@example.com | Phone: +91 98765 43210 | LinkedIn: linkedin.com/in/arjun-sharma-ece | GitHub: github.com/arjun-ece',
+                    '',
+                    'PROFESSIONAL SUMMARY',
+                    'Final-year Electronics and Communication Engineering undergraduate with hands-on experience in Embedded Systems, VLSI RTL design using Verilog, and Python automation. Seeking an entry-level Embedded Software or Hardware Engineer role to build reliable IoT and semiconductor solutions.',
+                    '',
+                    'TECHNICAL SKILLS',
+                    'Programming Languages: C, Embedded C, C++, Python, Verilog, SystemVerilog',
+                    'Hardware & EDA Tools: Xilinx Vivado, ModelSim, MATLAB, Simulink, KiCad PCB Design, STM32CubeIDE',
+                    'Microcontrollers & Protocols: ARM Cortex-M4, ESP32, Arduino, UART, SPI, I2C, MQTT',
+                    'Soft Skills: Technical Documentation, Agile Teamwork, Problem Solving, Cross-functional Communication',
+                    '',
+                    'INTERNSHIPS & WORK EXPERIENCE',
+                    'Embedded Systems Intern | SenseGrid Technologies Pvt. Ltd. | May 2025 – July 2025',
+                    '- Developed low-power firmware in Embedded C for ESP32 sensor nodes, reducing sleep current consumption by 28%.',
+                    '- Implemented I2C and SPI device drivers for environmental sensors and validated telemetry over MQTT.',
+                    '- Collaborated with a 4-member hardware team to debug 2-layer PCB prototypes using logic analyzers.',
+                    '',
+                    'ACADEMIC & PERSONAL PROJECTS',
+                    '1. 32-Bit RISC-V Pipelined Processor Core (Verilog, Xilinx Vivado)',
+                    '- Problem: Designed a 5-stage pipelined RISC-V processor supporting RV32I base integer instruction set.',
+                    '- Implementation: Wrote modular RTL in Verilog with hazard detection and forwarding units; simulated testbenches in ModelSim.',
+                    '- Outcome: Achieved 100% instruction pass rate across 45 test vectors and synthesized cleanly on Artix-7 FPGA at 85 MHz.',
+                    '',
+                    '2. Smart Industrial Predictive Maintenance Node (STM32, Python, Edge ML)',
+                    '- Built a vibration monitoring node using STM32 microcontroller and MEMS accelerometer to detect motor anomalies.',
+                    '- Trained a lightweight classification model in Python and deployed inference on-device with 92% fault detection accuracy.',
+                    '',
+                    'EDUCATIONAL QUALIFICATIONS',
+                    'Bachelor of Technology (B.Tech) in Electronics and Communication Engineering',
+                    'National Institute of Technology (NIT) | 2022 – 2026 | CGPA: 8.64 / 10.0',
+                    'Higher Secondary Certificate (Class XII) – 93.4% | 2022',
+                    '',
+                    'CERTIFICATIONS & ACHIEVEMENTS',
+                    '- NPTEL Elite + Silver Certification in Digital IC Design',
+                    '- Finalist, Smart India Hackathon (Hardware Edition)'
+                ].join('\n');
+
+                appState.file = { name: 'Arjun_Sharma_ECE_Resume.pdf', isSample: true };
+                appState.fileName = 'Arjun_Sharma_ECE_Resume.pdf';
+                appState.fileSize = sampleText.length;
+                appState.extractedText = sampleText;
+
+                document.getElementById('selected-file-name').textContent = appState.fileName;
+                document.getElementById('selected-file-meta').textContent = 'Sample Engineering Resume • Ready for Analysis';
+                emptyState.classList.add('hidden');
+                selectedState.classList.remove('hidden');
+
+                document.getElementById('upload-section').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(function () {
+                    window.startResumeAnalysis();
+                }, 400);
+            };
+
+            // ==========================================
+            // 4. SEQUENTIAL ANALYSIS ANIMATION & FLOW
+            // ==========================================
+            window.startResumeAnalysis = async function () {
+                if (!appState.file) {
+                    showUploadError('No Resume Selected', 'Please select or drop a PDF/DOCX file before starting analysis.');
+                    return;
+                }
+
+                window.hideUploadError();
+                document.getElementById('results-dashboard').classList.add('hidden');
+                const loaderSection = document.getElementById('analysis-loader-section');
+                loaderSection.classList.remove('hidden');
+                loaderSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                const stageItems = document.querySelectorAll('#analysis-stages-list li');
+                stageItems.forEach(function (li, idx) {
+                    li.className = 'flex items-center gap-2.5 text-slate-400 transition-colors';
+                    const badge = li.querySelector('.stage-icon');
+                    badge.className = 'stage-icon w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px]';
+                    badge.textContent = idx + 1;
+                });
+
+                const progressBar = document.getElementById('analysis-progress-bar');
+                const percentText = document.getElementById('analysis-percent');
+                progressBar.style.width = '0%';
+                percentText.textContent = '0%';
+
+                try {
+                    if (!appState.file.isSample) {
+                        appState.extractedText = await extractTextFromFile(appState.file);
+                    }
+
+                    const cleanText = appState.extractedText.replace(/\s+/g, ' ').trim();
+                    if (!cleanText || cleanText.length < 45) {
+                        loaderSection.classList.add('hidden');
+                        showUploadError(
+                            'Unreadable or Scanned Document Detected',
+                            'We could not extract sufficient text from this file. It may be a scanned image-only PDF or empty document. Please upload a text-selectable PDF or DOCX resume.'
+                        );
+                        return;
+                    }
+
+                    const totalStages = 7;
+                    for (let i = 0; i < totalStages; i++) {
+                        const currentLi = stageItems[i];
+                        currentLi.classList.remove('text-neutral-400');
+                        currentLi.classList.add('text-black', 'font-semibold');
+                        const iconSpan = currentLi.querySelector('.stage-icon');
+                        iconSpan.className = 'stage-icon w-5 h-5 rounded-full bg-navy text-white flex items-center justify-center text-[10px] animate-pulse';
+
+                        const targetPct = Math.round(((i + 1) / totalStages) * 100);
+                        progressBar.style.width = targetPct + '%';
+                        percentText.textContent = targetPct + '%';
+
+                        await new Promise(function (resolve) { setTimeout(resolve, 340); });
+
+                        iconSpan.classList.remove('animate-pulse');
+                        iconSpan.textContent = '✓';
+                        currentLi.classList.remove('text-black');
+                        currentLi.classList.add('text-neutral-800');
+                    }
+
+                    const analysis = evaluateResumeContent(appState.extractedText);
+                    appState.analysisResult = analysis;
+
+                    await new Promise(function (resolve) { setTimeout(resolve, 300); });
+                    loaderSection.classList.add('hidden');
+                    renderDashboard(analysis);
+
+                } catch (error) {
+                    loaderSection.classList.add('hidden');
+                    if (error.message === 'CORRUPTED_PDF' || error.message === 'CORRUPTED_DOCX') {
+                        showUploadError(
+                            'Corrupted or Password-Protected File',
+                            'Unable to read this document. Please ensure the file is not encrypted, password-protected, or corrupted.'
+                        );
+                    } else {
+                        showUploadError(
+                            'Extraction Error',
+                            'An unexpected error occurred while reading your resume. Please try another PDF or DOCX file.'
+                        );
+                    }
+                }
+            };
+
+            // ==========================================
+            // 5. INTELLIGENT RESUME EVALUATION ENGINE
+            // ==========================================
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function escapeRegexMatch(haystackLower, needleLower) {
+                const escaped = needleLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp('(^|[^a-z0-9])' + escaped + '([^a-z0-9]|$)', 'i');
+                return regex.test(haystackLower);
+            }
+
+            function segmentResumeSections(lines) {
+                const sections = {
+                    header: [],
+                    summary: [],
+                    skills: [],
+                    experience: [],
+                    projects: [],
+                    education: [],
+                    other: []
+                };
+
+                const headingPatterns = [
+                    { key: 'summary', regex: /^(professional\s+summary|career\s+objective|objective|summary|profile|about\s+me)\b[:\-]?$/i },
+                    { key: 'skills', regex: /^(technical\s+skills|skills|core\s+competencies|technologies|skills\s*&\s*tools|technical\s+proficiency)\b[:\-]?$/i },
+                    { key: 'experience', regex: /^(internships?|work\s+experience|experience|industrial\s+training|employment\s+history|professional\s+experience)\b[:\-]?$/i },
+                    { key: 'projects', regex: /^(academic\s+projects|personal\s+projects|projects|key\s+projects|engineering\s+projects|academic\s*&\s*personal\s+projects)\b[:\-]?$/i },
+                    { key: 'education', regex: /^(educational\s+qualifications?|education|academic\s+qualifications?|academic\s+background|scholastic\s+record)\b[:\-]?$/i },
+                    { key: 'other', regex: /^(certifications?|achievements?|awards?|publications?|extracurricular|activities|declaration|interests|hobbies)\b[:\-]?$/i }
+                ];
+
+                let currentKey = 'header';
+
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    const cleanHeading = line.replace(/[:|\-–—]/g, '').trim();
+                    let matchedHeading = false;
+
+                    if (cleanHeading.length <= 45) {
+                        for (let j = 0; j < headingPatterns.length; j++) {
+                            if (headingPatterns[j].regex.test(cleanHeading)) {
+                                currentKey = headingPatterns[j].key;
+                                matchedHeading = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (!matchedHeading) {
+                        sections[currentKey].push(line);
+                    }
+                }
+
+                if (sections.summary.length === 0 && sections.header.length > 3) {
+                    const candidateSummary = sections.header.slice(2).filter(function (l) {
+                        return l.split(/\s+/).length >= 10 && !/@/.test(l);
+                    });
+                    if (candidateSummary.length > 0) {
+                        sections.summary = candidateSummary;
+                    }
+                }
+
+                return {
+                    summary: sections.summary.join(' '),
+                    skills: sections.skills.join('\n'),
+                    experience: sections.experience.join('\n'),
+                    projects: sections.projects.join('\n'),
+                    education: sections.education.join('\n')
+                };
+            }
+
+            function evaluateResumeContent(rawText) {
+                const text = rawText.trim();
+                const lowerText = text.toLowerCase();
+                const lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+                const wordCount = text.split(/\s+/).filter(Boolean).length;
+
+                const sectionsMap = segmentResumeSections(lines);
+
+                const hasEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text);
+                const hasPhone = /(\+?\d{1,3}[-.\s]?)?\(?\d{3,5}\)?[-.\s]?\d{3,5}[-.\s]?\d{3,5}/.test(text);
+                const hasLinkedIn = /linkedin\.com\/in\/|linkedin/i.test(text);
+                const hasGitHub = /github\.com\/|github|gitlab|portfolio/i.test(text);
+                const hasCertifications = /(certification|certifications|certified|coursera|udemy|nptel|aws certified|cisco)/i.test(text);
+                const hasAchievements = /(achievement|achievements|award|awards|hackathon|winner|finalist|scholarship|rank|honor)/i.test(text);
+
+                const eceKeywords = [
+                    'embedded systems', 'embedded c', 'vlsi', 'verilog', 'systemverilog', 'matlab', 'simulink',
+                    'pcb design', 'kicad', 'altium', 'iot', 'internet of things', 'microcontroller', 'microcontrollers',
+                    'stm32', 'esp32', 'arduino', 'arm cortex', 'fpga', 'vivado', 'modelsim', 'digital electronics',
+                    'communication systems', 'signal processing', 'dsp', 'uart', 'spi', 'i2c', 'rtos', 'cadence', 'vhdl'
+                ];
+                const csSoftwareKeywords = [
+                    'python', 'java', 'c++', 'c', 'javascript', 'typescript', 'react', 'node.js', 'nodejs', 'express',
+                    'html', 'css', 'tailwind', 'sql', 'mysql', 'postgresql', 'mongodb', 'git', 'github', 'docker',
+                    'kubernetes', 'aws', 'linux', 'machine learning', 'deep learning', 'tensorflow', 'pytorch',
+                    'data structures', 'algorithms', 'oop', 'rest api', 'spring boot', 'django', 'flask'
+                ];
+                const softSkillKeywords = [
+                    'communication', 'teamwork', 'leadership', 'problem solving', 'problem-solving', 'collaboration',
+                    'agile', 'time management', 'adaptability', 'presentation', 'analytical', 'critical thinking',
+                    'mentoring', 'documentation', 'cross-functional'
+                ];
+
+                const matchedECE = eceKeywords.filter(function (kw) { return escapeRegexMatch(lowerText, kw); });
+                const matchedCS = csSoftwareKeywords.filter(function (kw) { return escapeRegexMatch(lowerText, kw); });
+                const matchedSoft = softSkillKeywords.filter(function (kw) { return escapeRegexMatch(lowerText, kw); });
+                const isECEDomain = matchedECE.length >= 2 || /\b(ece|electronics|communication engineering|electrical)\b/i.test(lowerText);
+
+                const metricMatches = text.match(/\b(\d+(\.\d+)?%|\d+x|\d+\s*(ms|mhz|ghz|kb|mb|users|nodes|vectors|hours|days))\b/gi) || [];
+                const actionVerbs = [
+                    'developed', 'designed', 'implemented', 'built', 'engineered', 'optimized', 'reduced', 'improved',
+                    'automated', 'architected', 'deployed', 'analyzed', 'integrated', 'tested', 'validated', 'led', 'created'
+                ];
+
+                // A. PROFESSIONAL SUMMARY / CAREER OBJECTIVE (Max: 10 pts)
+                const summaryText = sectionsMap.summary;
+                let summaryScore = 0;
+                const summaryIncluded = [];
+                const summaryMissing = [];
+                const summaryRecs = [];
+
+                if (summaryText.length > 20) {
+                    summaryScore += 4;
+                    summaryIncluded.push('Includes a dedicated Career Objective or Professional Summary section.');
+
+                    const summaryWords = summaryText.split(/\s+/).length;
+                    if (summaryWords >= 20 && summaryWords <= 85) {
+                        summaryScore += 2;
+                        summaryIncluded.push('Concise length (' + summaryWords + ' words) suitable for quick recruiter screening.');
+                    } else if (summaryWords < 20) {
+                        summaryScore += 1;
+                        summaryMissing.push('Summary is very brief and lacks depth on your engineering strengths.');
+                        summaryRecs.push('Expand your summary to 2–3 impactful sentences highlighting your domain, key tools, and target role.');
+                    } else {
+                        summaryScore += 1;
+                        summaryMissing.push('Summary is slightly wordy (' + summaryWords + ' words).');
+                        summaryRecs.push('Trim your professional summary to under 65 words so recruiters can scan it in 5 seconds.');
+                    }
+
+                    const allTech = matchedECE.concat(matchedCS);
+                    const summaryTechCount = allTech.filter(function (kw) { return escapeRegexMatch(summaryText.toLowerCase(), kw); }).length;
+                    if (summaryTechCount >= 2) {
+                        summaryScore += 2;
+                        summaryIncluded.push('Incorporates relevant technical domain keywords directly in the opening pitch.');
+                    } else {
+                        summaryMissing.push('Lacks specific technical keywords or tools in the summary.');
+                        summaryRecs.push('Embed 2–3 core technical skills (e.g., Embedded C, Verilog, Python, Full-Stack) into your summary.');
+                    }
+
+                    const isGeneric = /(hardworking|sincere|challenging environment|growth of the organization|learn and grow)/i.test(summaryText);
+                    if (!isGeneric && /(engineer|developer|analyst|intern|role|systems|software|hardware|solutions)/i.test(summaryText)) {
+                        summaryScore += 2;
+                        summaryIncluded.push('States a clear, role-targeted career focus without generic clichés.');
+                    } else {
+                        summaryScore += 1;
+                        summaryMissing.push('Contains generic objective phrasing rather than a targeted value proposition.');
+                        summaryRecs.push('Replace generic phrases ("seeking a challenging position to grow") with the exact engineering role and value you bring.');
+                    }
+                } else {
+                    summaryScore = 0;
+                    summaryMissing.push('No Professional Summary or Career Objective section was detected.');
+                    summaryRecs.push('Add a 3-line Professional Summary at the top of your resume highlighting your branch, core technical stack, and target placement role.');
+                }
+                summaryScore = Math.min(10, Math.max(0, summaryScore));
+
+                // B. TECHNICAL AND SOFT SKILLS (Max: 25 pts)
+                const skillsSectionText = sectionsMap.skills;
+                const totalUniqueTech = Array.from(new Set(matchedECE.concat(matchedCS)));
+                let skillsScore = 0;
+                const skillsIncluded = [];
+                const skillsMissing = [];
+                const skillsRecs = [];
+
+                if (skillsSectionText.length > 10 || totalUniqueTech.length > 0) {
+                    if (skillsSectionText.length > 10) {
+                        skillsScore += 5;
+                        skillsIncluded.push('Dedicated Technical Skills section found.');
+                    } else {
+                        skillsScore += 2;
+                        skillsMissing.push('Skills are scattered in text rather than grouped in a dedicated Skills section.');
+                        skillsRecs.push('Create a clean, categorized "Technical Skills" section near the top of your resume.');
+                    }
+
+                    if (totalUniqueTech.length >= 8) {
+                        skillsScore += 12;
+                        skillsIncluded.push('Strong technical stack detected (' + totalUniqueTech.length + ' relevant tools/languages: ' + totalUniqueTech.slice(0, 6).join(', ') + ', etc.).');
+                    } else if (totalUniqueTech.length >= 5) {
+                        skillsScore += 9;
+                        skillsIncluded.push('Good baseline of technical skills (' + totalUniqueTech.join(', ') + ').');
+                        skillsMissing.push('Could include more domain-specific tools, frameworks, or simulation/testing software.');
+                        skillsRecs.push(isECEDomain
+                            ? 'Add specialized ECE tools such as Verilog, MATLAB, Simulink, KiCad, STM32, or communication protocols (UART/SPI/I2C).'
+                            : 'Add supporting developer tools such as Git, SQL databases, Linux, or cloud/testing frameworks.'
+                        );
+                    } else if (totalUniqueTech.length >= 2) {
+                        skillsScore += 5;
+                        skillsIncluded.push('Detected limited technical skills: ' + totalUniqueTech.join(', ') + '.');
+                        skillsMissing.push('Insufficient technical depth for core engineering or software shortlisting.');
+                        skillsRecs.push('List programming languages, hardware/software tools, and domain technologies clearly.');
+                    } else {
+                        skillsMissing.push('Very few recognized engineering languages or technical tools found.');
+                        skillsRecs.push('Explicitly list your programming languages (e.g., C, C++, Python) and domain tools.');
+                    }
+
+                    if (matchedSoft.length >= 2) {
+                        skillsScore += 4;
+                        skillsIncluded.push('Includes interpersonal & soft skills (' + matchedSoft.slice(0, 4).join(', ') + ').');
+                    } else if (matchedSoft.length === 1) {
+                        skillsScore += 2;
+                        skillsIncluded.push('Mentions "' + matchedSoft[0] + '" as a soft skill.');
+                        skillsMissing.push('Limited representation of teamwork, leadership, or communication skills.');
+                        skillsRecs.push('Include 2–3 key professional skills like Agile Teamwork, Technical Documentation, or Problem Solving.');
+                    } else {
+                        skillsMissing.push('No explicit soft skills or collaborative competencies mentioned.');
+                        skillsRecs.push('Add a concise Soft Skills line highlighting Communication, Teamwork, and Analytical Problem Solving.');
+                    }
+
+                    const hasCategories = /(languages|tools|frameworks|hardware|software|databases|protocols|core)/i.test(skillsSectionText);
+                    if (hasCategories) {
+                        skillsScore += 4;
+                        skillsIncluded.push('Skills are logically grouped by category for easy recruiter scanning.');
+                    } else {
+                        skillsScore += 1;
+                        skillsMissing.push('Skills are listed without clear sub-categories.');
+                        skillsRecs.push('Group skills into categories (e.g., Programming Languages, Tools & Platforms, Core Domain Skills).');
+                    }
+                } else {
+                    skillsScore = 0;
+                    skillsMissing.push('No Technical or Soft Skills section detected in the resume.');
+                    skillsRecs.push('Add a structured Technical Skills section categorized into Languages, Tools/Frameworks, and Core Subjects.');
+                }
+                skillsScore = Math.min(25, Math.max(0, skillsScore));
+
+                // C. INTERNSHIPS / WORK EXPERIENCE (Max: 20 pts)
+                const expText = sectionsMap.experience;
+                let expScore = 0;
+                const expIncluded = [];
+                const expMissing = [];
+                const expRecs = [];
+
+                if (expText.length > 25) {
+                    expScore += 7;
+                    expIncluded.push('Includes an Internships / Work Experience section.');
+
+                    const hasRoleOrOrg = /(intern|trainee|engineer|developer|fellow|pvt|ltd|inc|technologies|labs|institute|202\d)/i.test(expText);
+                    if (hasRoleOrOrg) {
+                        expScore += 4;
+                        expIncluded.push('Specifies organization/company details, role title, or timeline.');
+                    } else {
+                        expScore += 1;
+                        expMissing.push('Role title, company name, or internship duration is unclear.');
+                        expRecs.push('Clearly state your Role Title, Organization Name, and Month/Year duration for every internship.');
+                    }
+
+                    const expVerbs = actionVerbs.filter(function (v) { return escapeRegexMatch(expText.toLowerCase(), v); });
+                    if (expVerbs.length >= 2) {
+                        expScore += 5;
+                        expIncluded.push('Uses strong engineering action verbs (' + expVerbs.slice(0, 4).join(', ') + ') to describe contributions.');
+                    } else {
+                        expScore += 2;
+                        expMissing.push('Internship responsibilities lack strong action-oriented descriptions.');
+                        expRecs.push('Start each internship bullet point with an action verb (e.g., Developed, Tested, Automated, Optimized).');
+                    }
+
+                    const expMetrics = expText.match(/\b(\d+(\.\d+)?%|\d+x|\d+\s*(ms|mhz|users|nodes|hours|days))\b/gi) || [];
+                    if (expMetrics.length >= 1) {
+                        expScore += 4;
+                        expIncluded.push('Demonstrates measurable impact (' + expMetrics.slice(0, 3).join(', ') + ').');
+                    } else {
+                        expScore += 1;
+                        expMissing.push('No quantifiable metrics or measurable results found in internship bullets.');
+                        expRecs.push('Quantify your internship impact (e.g., "Reduced testing time by 20%" or "Validated 15+ sensor modules").');
+                    }
+                } else {
+                    expScore = 0;
+                    expMissing.push('No formal Internship or Industrial Training section found.');
+                    expRecs.push('If you have not completed a corporate internship yet, add Virtual Internships (e.g., AICTE, Forage), Industrial Training, or Research Assistantships—and highlight practical lab/project work.');
+                }
+                expScore = Math.min(20, Math.max(0, expScore));
+
+                // D. ACADEMIC / PERSONAL PROJECTS (Max: 25 pts)
+                const projText = sectionsMap.projects;
+                let projScore = 0;
+                const projIncluded = [];
+                const projMissing = [];
+                const projRecs = [];
+
+                if (projText.length > 30) {
+                    projScore += 6;
+                    projIncluded.push('Dedicated Academic / Personal Projects section present.');
+
+                    const projLines = projText.split('\n').filter(function (l) { return l.length > 4; });
+                    const numberedItems = projLines.filter(function (l) {
+                        return /^(\d+[\.\)]|\•|\-|\*)\s*[A-Z]/.test(l) || /^[A-Z][A-Za-z0-9\s\-:()]{6,65}$/.test(l);
+                    });
+                    const estimatedProjCount = Math.max(1, Math.min(5, Math.ceil(numberedItems.length / 2)));
+
+                    if (estimatedProjCount >= 2) {
+                        projScore += 4;
+                        projIncluded.push('Showcases multiple engineering projects (' + estimatedProjCount + '+ distinct project entries detected).');
+                    } else {
+                        projScore += 2;
+                        projMissing.push('Only 1 major project detected; campus recruiters prefer 2–3 strong projects.');
+                        projRecs.push('Add at least one more domain-relevant academic or personal project with clear technical depth.');
+                    }
+
+                    const projTech = matchedECE.concat(matchedCS).filter(function (kw) { return escapeRegexMatch(projText.toLowerCase(), kw); });
+                    if (projTech.length >= 3) {
+                        projScore += 5;
+                        projIncluded.push('Specifies technologies and tools used (' + projTech.slice(0, 5).join(', ') + ').');
+                    } else {
+                        projScore += 2;
+                        projMissing.push('Tech stack used inside project descriptions is under-specified.');
+                        projRecs.push('Explicitly mention the programming languages, hardware boards, or frameworks next to each project title.');
+                    }
+
+                    const projVerbs = actionVerbs.filter(function (v) { return escapeRegexMatch(projText.toLowerCase(), v); });
+                    if (projVerbs.length >= 2 && projText.length > 180) {
+                        projScore += 5;
+                        projIncluded.push('Provides solid implementation details and individual engineering contributions.');
+                    } else {
+                        projScore += 2;
+                        projMissing.push('Project descriptions are brief and lack Problem → Implementation → Outcome structure.');
+                        projRecs.push('Structure every project using: Problem Statement, Technologies Used, Your Implementation, and Final Outcome.');
+                    }
+
+                    const projMetrics = projText.match(/\b(\d+(\.\d+)?%|\d+x|\d+\s*(ms|mhz|ghz|fps|accuracy|nodes|sensors))\b/gi) || [];
+                    if (projMetrics.length >= 1 || /github\.com/i.test(projText)) {
+                        projScore += 5;
+                        projIncluded.push('Includes measurable performance outcomes or repository/demo verification.');
+                    } else {
+                        projScore += 1;
+                        projMissing.push('Projects lack quantifiable results (accuracy, latency, efficiency) or GitHub links.');
+                        projRecs.push('Add measurable results (e.g., "Achieved 92% accuracy" or "Reduced latency by 30ms") and attach GitHub links.');
+                    }
+                } else {
+                    projScore = 0;
+                    projMissing.push('No Academic or Personal Projects section detected.');
+                    projRecs.push('Add a Projects section featuring 2–3 engineering projects with Problem, Tech Stack, Implementation, and Outcome.');
+                }
+                projScore = Math.min(25, Math.max(0, projScore));
+
+                // E. EDUCATIONAL QUALIFICATIONS (Max: 20 pts)
+                const eduText = sectionsMap.education;
+                let eduScore = 0;
+                const eduIncluded = [];
+                const eduMissing = [];
+                const eduRecs = [];
+
+                const hasDegreeKeywords = /(b\.tech|b\.e|bachelor|m\.tech|master|engineering|diploma|b\.sc|computer science|electronics|mechanical|civil|information technology)/i.test(text);
+
+                if (eduText.length > 15 || hasDegreeKeywords) {
+                    eduScore += 6;
+                    eduIncluded.push('Educational Qualifications section identified.');
+
+                    if (hasDegreeKeywords) {
+                        eduScore += 5;
+                        eduIncluded.push('Clearly specifies engineering degree and branch/specialization.');
+                    } else {
+                        eduScore += 1;
+                        eduMissing.push('Engineering degree or branch specialization is not clearly stated.');
+                        eduRecs.push('State your full degree and branch (e.g., B.Tech in Electronics & Communication Engineering).');
+                    }
+
+                    const hasYear = /\b(201\d|202\d|2030)\b/.test(eduText || text);
+                    const hasCollege = /(university|institute|college|school|nit|iit|iiit|bits|autonomous)/i.test(eduText || text);
+                    if (hasYear && hasCollege) {
+                        eduScore += 5;
+                        eduIncluded.push('Includes institution/university name and graduation timeline.');
+                    } else if (hasYear || hasCollege) {
+                        eduScore += 3;
+                        eduMissing.push('Missing either institution name or expected graduation year.');
+                        eduRecs.push('Include both your College/University name and your graduation year (e.g., 2022 – 2026).');
+                    } else {
+                        eduMissing.push('Missing college name and graduation year.');
+                        eduRecs.push('Add your College/University name and expected graduation year.');
+                    }
+
+                    const hasGrades = /(cgpa|gpa|percentage|%|\b[6-9]\.\d{1,2}\s*\/\s*10\b|\b[7-9]\d(\.\d+)?%)/i.test(eduText || text);
+                    if (hasGrades) {
+                        eduScore += 4;
+                        eduIncluded.push('Includes academic performance metrics (CGPA / Percentage) for eligibility screening.');
+                    } else {
+                        eduScore += 2;
+                        eduMissing.push('CGPA or percentage is not explicitly listed.');
+                        eduRecs.push('Include your current CGPA or aggregate percentage if permitted, as campus drives use it for automated eligibility filtering.');
+                    }
+                } else {
+                    eduScore = 0;
+                    eduMissing.push('No Educational Qualifications section detected.');
+                    eduRecs.push('Add an Education section listing your Degree, Specialization, College/University, Graduation Year, and CGPA.');
+                }
+                eduScore = Math.min(20, Math.max(0, eduScore));
+
+                // TOTAL SCORE & PERFORMANCE TIER CLASSIFICATION
+                const totalScore = summaryScore + skillsScore + expScore + projScore + eduScore;
+
+                let tier = {};
+                if (totalScore >= 90) {
+                    tier = {
+                        label: 'Excellent – Placement Ready',
+                        shortLabel: 'Placement Ready',
+                        badge: 'Career Champion',
+                        colorHex: '#0F294A',
+                        badgeBg: 'bg-navy text-white border-navy',
+                        message: 'Outstanding resume! Your technical depth, quantified projects, and clear structure make you highly competitive for top campus recruiters.',
+                        verdict: 'Your resume meets or exceeds campus shortlisting standards. Focus on tailoring keywords to specific job descriptions and preparing for technical interviews.'
+                    };
+                } else if (totalScore >= 75) {
+                    tier = {
+                        label: 'Good – Minor Improvements Needed',
+                        shortLabel: 'Minor Improvements Needed',
+                        badge: 'Resume Achiever',
+                        colorHex: '#1E3A8A',
+                        badgeBg: 'bg-navyLight border-navy/30 text-navy',
+                        message: 'Strong foundation! You have solid technical sections in place. Refining a few metrics and missing links will push you into the top tier.',
+                        verdict: 'You are well-positioned for upcoming placement drives. Addressing the recommended action items below will significantly boost your ATS and recruiter shortlisting rate.'
+                    };
+                } else if (totalScore >= 60) {
+                    tier = {
+                        label: 'Average – Needs Improvement',
+                        shortLabel: 'Needs Improvement',
+                        badge: 'Placement Explorer',
+                        colorHex: '#1D4ED8',
+                        badgeBg: 'bg-slate-100 border-slate-300 text-black',
+                        message: 'Good start, but key sections need stronger technical detail and measurable outcomes to stand out in competitive shortlists.',
+                        verdict: 'Your resume covers basic qualifications, but recruiters may skip over brief project descriptions or missing sections. Follow the checklist below before applying.'
+                    };
+                } else if (totalScore >= 40) {
+                    tier = {
+                        label: 'Below Average – Significant Improvements Required',
+                        shortLabel: 'Significant Improvements Required',
+                        badge: 'Rising Builder',
+                        colorHex: '#D97706',
+                        badgeBg: 'bg-amber-50 border-amber-300 text-amber-900',
+                        message: 'Several critical placement sections are either under-developed or missing measurable engineering impact.',
+                        verdict: 'We strongly recommend revising your resume structure, expanding project implementations, and adding missing core sections before submitting to placement cells.'
+                    };
+                } else {
+                    tier = {
+                        label: 'Beginner – Resume Needs Major Enhancement',
+                        shortLabel: 'Needs Major Enhancement',
+                        badge: 'Foundation Starter',
+                        colorHex: '#DC2626',
+                        badgeBg: 'bg-red-50 border-red-300 text-red-800',
+                        message: 'Your resume is currently missing multiple foundational sections required by campus recruiters.',
+                        verdict: 'Start by organizing your resume into the 5 core sections: Summary, Technical Skills, Projects, Experience/Training, and Education.'
+                    };
+                }
+
+                // MISSING INFORMATION DETECTOR
+                const missingElements = {
+                    critical: [],
+                    recommended: [],
+                    optional: []
+                };
+
+                if (!hasEmail || !hasPhone) {
+                    missingElements.critical.push({
+                        title: 'Complete Contact Information',
+                        desc: 'Missing ' + (!hasEmail && !hasPhone ? 'Email Address and Phone Number' : !hasEmail ? 'Email Address' : 'Phone Number') + ' for recruiter outreach.'
+                    });
+                }
+                if (eduScore === 0) {
+                    missingElements.critical.push({
+                        title: 'Educational Qualifications',
+                        desc: 'Degree, branch, institution, and graduation year are required for campus eligibility checks.'
+                    });
+                }
+                if (skillsScore < 8) {
+                    missingElements.critical.push({
+                        title: 'Technical Skills Section',
+                        desc: 'Core programming languages and engineering tools are missing or severely under-listed.'
+                    });
+                }
+                if (projScore === 0) {
+                    missingElements.critical.push({
+                        title: 'Academic / Personal Projects',
+                        desc: 'Projects are the #1 proof of practical engineering capability for fresh graduates.'
+                    });
+                }
+
+                if (summaryScore === 0) {
+                    missingElements.recommended.push({
+                        title: 'Professional Summary',
+                        desc: 'A 2–3 line targeted summary helps recruiters immediately understand your engineering profile.'
+                    });
+                }
+                if (expScore === 0) {
+                    missingElements.recommended.push({
+                        title: 'Internships / Industrial Training',
+                        desc: 'Consider adding internships, virtual industry simulations, or lab research experience.'
+                    });
+                }
+                if (projScore > 0 && projScore < 16) {
+                    missingElements.recommended.push({
+                        title: 'Detailed Project Descriptions',
+                        desc: 'Expand project bullets with Problem, Tech Stack, Implementation, and measurable Outcomes.'
+                    });
+                }
+                if (!hasGitHub || !hasLinkedIn) {
+                    missingElements.recommended.push({
+                        title: !hasGitHub && !hasLinkedIn ? 'GitHub & LinkedIn Profiles' : !hasGitHub ? 'GitHub / Portfolio Link' : 'LinkedIn Profile URL',
+                        desc: 'Adding clickable profile links lets technical interviewers verify your code and network.'
+                    });
+                }
+
+                if (!hasCertifications) {
+                    missingElements.optional.push({
+                        title: 'Verified Certifications',
+                        desc: 'Relevant NPTEL, Coursera, AWS, or core engineering certifications strengthen domain credibility.'
+                    });
+                }
+                if (!hasAchievements) {
+                    missingElements.optional.push({
+                        title: 'Achievements & Hackathons',
+                        desc: 'Include hackathon participations, coding contest ranks, or academic honors if available.'
+                    });
+                }
+
+                // PERSONALIZED IMPROVEMENT RECOMMENDATIONS CHECKLIST
+                const recommendations = [];
+
+                if (summaryScore < 8) {
+                    recommendations.push({
+                        id: 'rec-summary',
+                        priority: summaryScore === 0 ? 'High Priority' : 'Medium Priority',
+                        category: 'Professional Summary',
+                        title: summaryScore === 0 ? 'Add a Targeted Professional Summary' : 'Refine Summary with Domain Keywords',
+                        detail: summaryRecs[0] || 'Replace generic career objectives with a concise 3-line summary highlighting your degree, core tools, and target engineering role.'
+                    });
+                }
+
+                if (skillsScore < 20) {
+                    recommendations.push({
+                        id: 'rec-skills',
+                        priority: skillsScore < 12 ? 'High Priority' : 'Medium Priority',
+                        category: 'Technical & Soft Skills',
+                        title: 'Expand & Categorize Technical Skills',
+                        detail: skillsRecs[0] || (isECEDomain
+                            ? 'Group your skills into Programming (C, C++, Python), Hardware/EDA (Verilog, MATLAB, KiCad, STM32), and Soft Skills.'
+                            : 'Organize skills into Languages, Frameworks/Tools, Databases, and Soft Skills for fast ATS parsing.')
+                    });
+                }
+
+                if (projScore < 20) {
+                    recommendations.push({
+                        id: 'rec-projects',
+                        priority: projScore < 12 ? 'High Priority' : 'Medium Priority',
+                        category: 'Projects',
+                        title: 'Describe Projects Using Problem → Tech → Implementation → Outcome',
+                        detail: projRecs[0] || 'Rewrite project bullet points to clearly state the engineering problem, tools used, your specific implementation, and quantified performance.'
+                    });
+                }
+
+                if (metricMatches.length < 2) {
+                    recommendations.push({
+                        id: 'rec-metrics',
+                        priority: 'High Priority',
+                        category: 'Impact & Quantification',
+                        title: 'Include Measurable Achievements & Metrics',
+                        detail: 'Add concrete numbers wherever possible (e.g., "Improved accuracy to 94%", "Reduced power consumption by 25%", or "Tested across 50+ cases").'
+                    });
+                }
+
+                if (expScore < 15) {
+                    recommendations.push({
+                        id: 'rec-experience',
+                        priority: expScore === 0 ? 'Medium Priority' : 'High Priority',
+                        category: 'Internships / Experience',
+                        title: expScore === 0 ? 'Showcase Practical Training or Virtual Internships' : 'Highlight Internship Responsibilities & Contributions',
+                        detail: expRecs[0] || 'Detail your hands-on technical contributions, tools used, and team collaboration during internships or industrial training.'
+                    });
+                }
+
+                if (!hasGitHub || !hasLinkedIn) {
+                    recommendations.push({
+                        id: 'rec-links',
+                        priority: 'Medium Priority',
+                        category: 'Professional Presence',
+                        title: 'Add GitHub, LinkedIn & Relevant Certifications',
+                        detail: 'Include hyperlinks to your GitHub repositories, LinkedIn profile, and verified technical certifications in the header or dedicated section.'
+                    });
+                }
+
+                if (eduScore < 18) {
+                    recommendations.push({
+                        id: 'rec-education',
+                        priority: 'Low Priority',
+                        category: 'Educational Qualifications',
+                        title: 'Verify Education Details & Academic Metrics',
+                        detail: eduRecs[0] || 'Ensure your degree specialization, college name, graduation year, and CGPA/percentage are cleanly formatted.'
+                    });
+                }
+
+                if (recommendations.length < 3) {
+                    recommendations.push({
+                        id: 'rec-tailor',
+                        priority: 'Low Priority',
+                        category: 'ATS Optimization',
+                        title: 'Tailor Keywords to Each Campus Job Description',
+                        detail: 'Before applying to a specific company, mirror exact tool names and role keywords from their Job Description into your Skills and Summary.'
+                    });
+                }
+
+                return {
+                    totalScore: totalScore,
+                    wordCount: wordCount,
+                    isECEDomain: isECEDomain,
+                    tier: tier,
+                    sections: [
+                        {
+                            id: 'sec-summary',
+                            name: 'Professional Summary / Career Objective',
+                            icon: 'user-check',
+                            score: summaryScore,
+                            maxScore: 10,
+                            included: summaryIncluded,
+                            missing: summaryMissing,
+                            recommendations: summaryRecs
+                        },
+                        {
+                            id: 'sec-skills',
+                            name: 'Technical and Soft Skills',
+                            icon: 'code-2',
+                            score: skillsScore,
+                            maxScore: 25,
+                            included: skillsIncluded,
+                            missing: skillsMissing,
+                            recommendations: skillsRecs
+                        },
+                        {
+                            id: 'sec-experience',
+                            name: 'Internships / Work Experience',
+                            icon: 'briefcase',
+                            score: expScore,
+                            maxScore: 20,
+                            included: expIncluded,
+                            missing: expMissing,
+                            recommendations: expRecs
+                        },
+                        {
+                            id: 'sec-projects',
+                            name: 'Academic / Personal Projects',
+                            icon: 'folder-git-2',
+                            score: projScore,
+                            maxScore: 25,
+                            included: projIncluded,
+                            missing: projMissing,
+                            recommendations: projRecs
+                        },
+                        {
+                            id: 'sec-education',
+                            name: 'Educational Qualifications',
+                            icon: 'graduation-cap',
+                            score: eduScore,
+                            maxScore: 20,
+                            included: eduIncluded,
+                            missing: eduMissing,
+                            recommendations: eduRecs
+                        }
+                    ],
+                    missingElements: missingElements,
+                    recommendations: recommendations,
+                    rawText: text
+                };
+            }
+
+            // ==========================================
+            // 6. RENDER INTERACTIVE DASHBOARD & REPORT
+            // ==========================================
+            function getSectionStatus(pct) {
+                if (pct >= 85) {
+                    return {
+                        label: 'Excellent',
+                        badgeClass: 'bg-navy text-white border-navy',
+                        barClass: 'bg-navy',
+                        iconBg: 'bg-navyLight',
+                        iconColor: 'text-navy'
+                    };
+                } else if (pct >= 65) {
+                    return {
+                        label: 'Good',
+                        badgeClass: 'bg-navyLight text-navy border-navy/25',
+                        barClass: 'bg-navyHover',
+                        iconBg: 'bg-navyLight',
+                        iconColor: 'text-navy'
+                    };
+                } else if (pct >= 40) {
+                    return {
+                        label: 'Average',
+                        badgeClass: 'bg-slate-100 text-black border-slate-300',
+                        barClass: 'bg-blue-600',
+                        iconBg: 'bg-slate-100',
+                        iconColor: 'text-black'
+                    };
+                } else {
+                    return {
+                        label: 'Needs Improvement',
+                        badgeClass: 'bg-amber-50 text-amber-900 border-amber-300',
+                        barClass: 'bg-warning',
+                        iconBg: 'bg-amber-50',
+                        iconColor: 'text-warning'
+                    };
+                }
+            }
+
+            function renderDashboard(data) {
+                const dashboard = document.getElementById('results-dashboard');
+                dashboard.classList.remove('hidden');
+
+                document.getElementById('toolbar-filename').textContent = appState.fileName;
+                document.getElementById('toolbar-wordcount').textContent = '• ' + data.wordCount + ' words extracted';
+
+                const circle = document.getElementById('score-ring-progress');
+                const radius = 76;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (data.totalScore / 100) * circumference;
+
+                circle.style.stroke = data.tier.colorHex;
+                circle.style.strokeDashoffset = circumference;
+                setTimeout(function () {
+                    circle.style.strokeDashoffset = offset;
+                }, 80);
+
+                animateCounter('overall-score-number', 0, data.totalScore, 1100);
+
+                const badgeEl = document.getElementById('rank-badge');
+                badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider mb-5 ' + data.tier.badgeBg;
+                document.getElementById('rank-badge-text').textContent = data.tier.badge;
+
+                const levelLabel = document.getElementById('performance-level-label');
+                levelLabel.textContent = data.totalScore + '/100 – ' + data.tier.label;
+                levelLabel.style.color = data.tier.colorHex;
+
+                document.getElementById('personalized-eval-message').textContent = data.tier.message;
+                document.getElementById('placement-verdict-text').textContent = data.tier.verdict;
+
+                // Comparison Bars
+                const compContainer = document.getElementById('comparison-bars-container');
+                compContainer.innerHTML = data.sections.map(function (sec) {
+                    const pct = Math.round((sec.score / sec.maxScore) * 100);
+                    const statusInfo = getSectionStatus(pct);
+                    return [
+                        '<div>',
+                            '<div class="flex items-center justify-between text-xs font-semibold mb-1">',
+                                '<span class="text-black truncate pr-2">' + escapeHTML(sec.name) + '</span>',
+                                '<span class="shrink-0 font-bold text-black">' + sec.score + ' <span class="text-neutral-500 font-normal">/ ' + sec.maxScore + '</span></span>',
+                            '</div>',
+                            '<div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200">',
+                                '<div class="h-full rounded-full transition-all duration-700 ' + statusInfo.barClass + '" style="width: ' + pct + '%"></div>',
+                            '</div>',
+                        '</div>'
+                    ].join('');
+                }).join('');
+
+                // Section Evaluation Cards
+                const cardsContainer = document.getElementById('section-cards-container');
+                cardsContainer.innerHTML = data.sections.map(function (sec) {
+                    const pct = Math.round((sec.score / sec.maxScore) * 100);
+                    const statusInfo = getSectionStatus(pct);
+
+                    const includedHTML = sec.included.length > 0
+                        ? '<ul class="space-y-1.5 text-xs text-neutral-800 list-disc pl-4 leading-relaxed">' + sec.included.map(function (item) { return '<li>' + escapeHTML(item) + '</li>'; }).join('') + '</ul>'
+                        : '<p class="text-xs text-neutral-500 italic">No content detected for this section (0/' + sec.maxScore + ' awarded).</p>';
+
+                    const missingHTML = sec.missing.length > 0
+                        ? '<ul class="space-y-1.5 text-xs text-neutral-800 list-disc pl-4 leading-relaxed">' + sec.missing.map(function (item) { return '<li>' + escapeHTML(item) + '</li>'; }).join('') + '</ul>'
+                        : '<p class="text-xs text-navy font-semibold">No major gaps detected in this section. Great job!</p>';
+
+                    const recsHTML = sec.recommendations.length > 0
+                        ? '<ul class="space-y-1.5 text-xs text-black list-disc pl-4 leading-relaxed">' + sec.recommendations.map(function (item) { return '<li>' + escapeHTML(item) + '</li>'; }).join('') + '</ul>'
+                        : '<p class="text-xs text-black">Maintain this strong structure and tailor keywords per company JD.</p>';
+
+                    return [
+                        '<div class="bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden card-hover">',
+                            '<button type="button" onclick="toggleSectionCard(\'' + sec.id + '-body\', \'' + sec.id + '-chevron\')" class="w-full p-5 sm:p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">',
+                                '<div class="flex items-center gap-3.5">',
+                                    '<div class="w-11 h-11 rounded-xl ' + statusInfo.iconBg + ' flex items-center justify-center shrink-0 border border-slate-200">',
+                                        '<i data-lucide="' + sec.icon + '" class="w-5 h-5 ' + statusInfo.iconColor + '"></i>',
+                                    '</div>',
+                                    '<div>',
+                                        '<div class="flex flex-wrap items-center gap-2">',
+                                            '<h3 class="text-base sm:text-lg font-bold text-black">' + escapeHTML(sec.name) + '</h3>',
+                                            '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + statusInfo.badgeClass + '">' + statusInfo.label + '</span>',
+                                        '</div>',
+                                        '<p class="text-xs text-neutral-600 mt-0.5">Weightage: ' + sec.maxScore + ' Points • Achieved: ' + pct + '%</p>',
+                                    '</div>',
+                                '</div>',
+                                '<div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200">',
+                                    '<div class="flex items-center gap-3 flex-1 sm:flex-initial">',
+                                        '<div class="w-28 sm:w-32 h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200">',
+                                            '<div class="h-full rounded-full ' + statusInfo.barClass + '" style="width: ' + pct + '%"></div>',
+                                        '</div>',
+                                        '<span class="text-base font-display font-extrabold text-black whitespace-nowrap">' + sec.score + '<span class="text-xs font-semibold text-neutral-500">/' + sec.maxScore + '</span></span>',
+                                    '</div>',
+                                    '<i id="' + sec.id + '-chevron" data-lucide="chevron-down" class="w-5 h-5 text-neutral-600 transition-transform duration-200 rotate-180"></i>',
+                                '</div>',
+                            '</button>',
+                            '<div id="' + sec.id + '-body" class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-200 bg-white">',
+                                '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">',
+                                    '<div class="p-4 rounded-xl bg-white border border-slate-300 space-y-2">',
+                                        '<h4 class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5">',
+                                            '<i data-lucide="check-circle-2" class="w-4 h-4"></i>',
+                                            '<span>What You Included</span>',
+                                        '</h4>',
+                                        includedHTML,
+                                    '</div>',
+                                    '<div class="p-4 rounded-xl bg-white border border-slate-300 space-y-2">',
+                                        '<h4 class="text-xs font-bold uppercase tracking-wider text-warning flex items-center gap-1.5">',
+                                            '<i data-lucide="alert-triangle" class="w-4 h-4"></i>',
+                                            '<span>Missing or Insufficient</span>',
+                                        '</h4>',
+                                        missingHTML,
+                                    '</div>',
+                                    '<div class="p-4 rounded-xl bg-navyLight/60 border border-navy/25 space-y-2">',
+                                        '<h4 class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5">',
+                                            '<i data-lucide="lightbulb" class="w-4 h-4"></i>',
+                                            '<span>Recommendations</span>',
+                                        '</h4>',
+                                        recsHTML,
+                                    '</div>',
+                                '</div>',
+                            '</div>',
+                        '</div>'
+                    ].join('');
+                }).join('');
+
+                renderMissingInfoDetector(data.missingElements);
+                renderRecommendationsChecklist(data.recommendations);
+
+                document.getElementById('raw-extracted-text-preview').textContent = data.rawText;
+
+                refreshIcons();
+                dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            function renderMissingInfoDetector(missing) {
+                const container = document.getElementById('missing-info-container');
+
+                const columns = [
+                    {
+                        title: 'Critical Gaps',
+                        subtitle: 'Must fix before campus drives',
+                        items: missing.critical,
+                        headerBg: 'bg-red-50 border-red-200 text-red-900',
+                        dotColor: 'bg-red-600',
+                        emptyText: 'No critical missing elements! Core sections are present.'
+                    },
+                    {
+                        title: 'Recommended Additions',
+                        subtitle: 'Strongly boosts shortlisting odds',
+                        items: missing.recommended,
+                        headerBg: 'bg-amber-50 border-amber-200 text-amber-900',
+                        dotColor: 'bg-warning',
+                        emptyText: 'All recommended sections & links are included.'
+                    },
+                    {
+                        title: 'Optional Enhancements',
+                        subtitle: 'Value-adds for competitive roles',
+                        items: missing.optional,
+                        headerBg: 'bg-navyLight border-navy/20 text-navy',
+                        dotColor: 'bg-navy',
+                        emptyText: 'Great coverage of certifications and achievements!'
+                    }
+                ];
+
+                container.innerHTML = columns.map(function (col) {
+                    const itemsHTML = col.items.length > 0
+                        ? col.items.map(function (item) {
+                            return [
+                                '<div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">',
+                                    '<div class="flex items-center gap-2">',
+                                        '<span class="w-2 h-2 rounded-full ' + col.dotColor + ' shrink-0"></span>',
+                                        '<h4 class="text-xs font-bold text-black">' + escapeHTML(item.title) + '</h4>',
+                                    '</div>',
+                                    '<p class="text-xs text-neutral-700 leading-relaxed pl-4">' + escapeHTML(item.desc) + '</p>',
+                                '</div>'
+                            ].join('');
+                        }).join('')
+                        : '<div class="h-full flex items-center justify-center text-center p-4"><p class="text-xs text-neutral-700 flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-navy shrink-0"></i><span>' + escapeHTML(col.emptyText) + '</span></p></div>';
+
+                    return [
+                        '<div class="bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden flex flex-col">',
+                            '<div class="px-5 py-3.5 border-b ' + col.headerBg + '">',
+                                '<div class="flex items-center justify-between">',
+                                    '<h3 class="text-sm font-bold">' + escapeHTML(col.title) + '</h3>',
+                                    '<span class="px-2 py-0.5 rounded-full bg-white text-black text-xs font-extrabold border border-slate-200">' + col.items.length + '</span>',
+                                '</div>',
+                                '<p class="text-[11px] opacity-85 mt-0.5">' + escapeHTML(col.subtitle) + '</p>',
+                            '</div>',
+                            '<div class="p-5 flex-1 space-y-3 bg-white">' + itemsHTML + '</div>',
+                        '</div>'
+                    ].join('');
+                }).join('');
+            }
+
+            function renderRecommendationsChecklist(recommendations) {
+                appState.checklistState = {};
+                recommendations.forEach(function (r) { appState.checklistState[r.id] = false; });
+
+                const container = document.getElementById('recommendations-container');
+                container.innerHTML = recommendations.map(function (rec) {
+                    const priorityBadge = rec.priority === 'High Priority'
+                        ? 'bg-red-50 text-red-800 border-red-200'
+                        : rec.priority === 'Medium Priority'
+                            ? 'bg-amber-50 text-amber-900 border-amber-200'
+                            : 'bg-navyLight text-navy border-navy/20';
+
+                    return [
+                        '<label for="' + rec.id + '" class="cursor-pointer bg-white rounded-2xl border border-slate-300 p-5 shadow-xs card-hover flex items-start gap-4 select-none transition-all" id="card-' + rec.id + '">',
+                            '<input type="checkbox" id="' + rec.id + '" onchange="toggleChecklistItem(\'' + rec.id + '\')" class="mt-1 w-5 h-5 rounded-md border-slate-400 text-navy accent-[#0F294A] focus:ring-navy cursor-pointer shrink-0">',
+                            '<div class="space-y-1.5 flex-1">',
+                                '<div class="flex flex-wrap items-center justify-between gap-2">',
+                                    '<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">' + escapeHTML(rec.category) + '</span>',
+                                    '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ' + priorityBadge + '">' + escapeHTML(rec.priority) + '</span>',
+                                '</div>',
+                                '<h4 id="title-' + rec.id + '" class="text-sm sm:text-base font-bold text-black transition-all">' + escapeHTML(rec.title) + '</h4>',
+                                '<p class="text-xs text-neutral-700 leading-relaxed">' + escapeHTML(rec.detail) + '</p>',
+                            '</div>',
+                        '</label>'
+                    ].join('');
+                }).join('');
+
+                updateChecklistCounter();
+            }
+
+            window.toggleChecklistItem = function (id) {
+                const checkbox = document.getElementById(id);
+                const card = document.getElementById('card-' + id);
+                const title = document.getElementById('title-' + id);
+                appState.checklistState[id] = checkbox.checked;
+
+                if (checkbox.checked) {
+                    card.classList.add('bg-navyLight/50', 'border-navy');
+                    title.classList.add('line-through', 'text-neutral-400');
+                } else {
+                    card.classList.remove('bg-navyLight/50', 'border-navy');
+                    title.classList.remove('line-through', 'text-neutral-400');
+                }
+                updateChecklistCounter();
+            };
+
+            function updateChecklistCounter() {
+                const keys = Object.keys(appState.checklistState);
+                const completed = keys.filter(function (k) { return appState.checklistState[k]; }).length;
+                document.getElementById('checklist-progress-text').textContent = completed + ' / ' + keys.length + ' Completed';
+            }
+
+            window.toggleSectionCard = function (bodyId, chevronId) {
+                const body = document.getElementById(bodyId);
+                const chevron = document.getElementById(chevronId);
+                const isHidden = body.classList.contains('hidden');
+                if (isHidden) {
+                    body.classList.remove('hidden');
+                    chevron.classList.add('rotate-180');
+                } else {
+                    body.classList.add('hidden');
+                    chevron.classList.remove('rotate-180');
+                }
+            };
+
+            window.toggleAllSectionCards = function (expand) {
+                if (!appState.analysisResult) return;
+                appState.analysisResult.sections.forEach(function (sec) {
+                    const body = document.getElementById(sec.id + '-body');
+                    const chevron = document.getElementById(sec.id + '-chevron');
+                    if (expand) {
+                        body.classList.remove('hidden');
+                        chevron.classList.add('rotate-180');
+                    } else {
+                        body.classList.add('hidden');
+                        chevron.classList.remove('rotate-180');
+                    }
+                });
+            };
+
+            function animateCounter(elementId, start, end, duration) {
+                const obj = document.getElementById(elementId);
+                let startTimestamp = null;
+                function step(timestamp) {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.textContent = Math.floor(progress * (end - start) + start);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        obj.textContent = end;
+                    }
+                }
+                window.requestAnimationFrame(step);
+            }
+
+            // ==========================================
+            // 7. DOWNLOAD PDF REPORT & RESET ACTIONS
+            // ==========================================
+            window.downloadPDFReport = function () {
+                if (!appState.analysisResult) return;
+
+                window.toggleAllSectionCards(true);
+
+                const btn = document.getElementById('download-pdf-btn');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Generating PDF...</span>';
+                refreshIcons();
+
+                const element = document.getElementById('printable-report-area');
+                const cleanBaseName = appState.fileName.replace(/\.[^/.]+$/, '');
+                const opt = {
+                    margin: [0.4, 0.4, 0.4, 0.4],
+                    filename: 'ResumeIQ_Report_' + cleanBaseName + '.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+
+                if (window.html2pdf) {
+                    window.html2pdf().set(opt).from(element).save().then(function () {
+                        btn.innerHTML = originalHTML;
+                        refreshIcons();
+                    }).catch(function () {
+                        btn.innerHTML = originalHTML;
+                        refreshIcons();
+                        window.print();
+                    });
+                } else {
+                    btn.innerHTML = originalHTML;
+                    refreshIcons();
+                    window.print();
+                }
+            };
+
+            window.resetAndAnalyzeAnother = function () {
+                window.removeSelectedFile();
+                appState.analysisResult = null;
+                document.getElementById('results-dashboard').classList.add('hidden');
+                document.getElementById('upload-section').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            // ==========================================
+            // 8. EDUCATIONAL MODALS (FOOTER & RUBRIC)
+            // ==========================================
+            window.openInfoModal = function (type) {
+                const modal = document.getElementById('info-modal');
+                const title = document.getElementById('modal-title');
+                const body = document.getElementById('modal-body');
+
+                const contentMap = {
+                    about: {
+                        title: 'About RESUME IQ',
+                        html: '<p><strong>RESUME IQ – Your Smart Placement Readiness Analyzer</strong> is an EdTech evaluation platform built specifically for engineering undergraduates preparing for campus recruitment drives.</p><p>Unlike generic spellcheckers, Resume IQ evaluates structural completeness, domain-specific skills (including ECE hardware/EDA tools and CS software stacks), internship impact, and project depth using a transparent 100-point rubric.</p>'
+                    },
+                    rubric: {
+                        title: '100-Point Placement Scoring Rubric',
+                        html: '<p>Your Placement Readiness Score is calculated deterministically across five core resume sections:</p><ul class="list-disc pl-5 space-y-1.5 text-slate-700"><li><strong>Professional Summary / Objective (10 pts):</strong> Clarity, role focus, conciseness, and domain keywords.</li><li><strong>Technical & Soft Skills (25 pts):</strong> Programming languages, domain tools (e.g., Verilog, Python, MATLAB, React), soft skills, and categorization.</li><li><strong>Internships / Work Experience (20 pts):</strong> Role details, action-oriented responsibilities, and quantified impact.</li><li><strong>Academic / Personal Projects (25 pts):</strong> Problem → Tech Stack → Implementation → Outcome depth and measurable results.</li><li><strong>Educational Qualifications (20 pts):</strong> Degree, branch specialization, college/university, graduation year, and CGPA/percentage.</li></ul>'
+                    },
+                    privacy: {
+                        title: 'Privacy & Data Security Policy',
+                        html: '<p><strong>100% Local Browser Processing:</strong> When you upload a PDF or DOCX resume to Resume IQ, text extraction and evaluation happen directly inside your browser memory using client-side libraries.</p><p>Your resume file is <strong>never uploaded, stored, or shared</strong> with any external database. Closing or refreshing the browser tab immediately clears all session data.</p>'
+                    },
+                    contact: {
+                        title: 'Contact & Campus Support',
+                        html: '<p>Have questions about campus placement readiness or want to integrate Resume IQ into your college Training & Placement Cell workshops?</p><div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs"><p><strong>Student & Placement Support:</strong> support@resumeiq-edtech.edu</p><p><strong>Feedback & Rubric Suggestions:</strong> feedback@resumeiq-edtech.edu</p></div>'
+                    }
+                };
+
+                const selected = contentMap[type] || contentMap.about;
+                title.textContent = selected.title;
+                body.innerHTML = selected.html;
+                modal.classList.remove('hidden');
+            };
+
+            window.closeInfoModal = function () {
+                document.getElementById('info-modal').classList.add('hidden');
+            };
+
+            document.getElementById('info-modal').addEventListener('click', function (e) {
+                if (e.target.id === 'info-modal') {
+                    window.closeInfoModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
